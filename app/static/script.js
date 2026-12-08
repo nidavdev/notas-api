@@ -45,8 +45,13 @@ function createNoteItem(note) {
   const content = document.createElement("p");
   content.textContent = note.content;
 
+  // created_at llega en ISO 8601 con zona horaria; se muestra en la hora local del navegador
   const date = document.createElement("time");
-  date.textContent = note.created_at.slice(0, 16);
+  date.dateTime = note.created_at;
+  date.textContent = new Date(note.created_at).toLocaleString("es-CO", {
+    dateStyle: "short",
+    timeStyle: "short",
+  });
 
   const remove = document.createElement("button");
   remove.type = "button";
@@ -91,7 +96,7 @@ async function saveNote(event) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ title, content: el.content.value }),
     });
-    const data = await response.json();
+    const data = await response.json().catch(() => ({}));
 
     if (!response.ok) {
       showMessage(data.error || "No se pudo guardar la nota.", "error");

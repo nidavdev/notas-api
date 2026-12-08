@@ -7,11 +7,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 # Dependencias primero, Docker reutiliza esta capa si requirements.txt no cambia
-COPY app/requirements.txt .
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Código de la aplicación
-COPY app/ .
+# Código de la aplicación (el contexto de build es solo esta carpeta)
+COPY . .
 
 # No ejecutar como root
 RUN useradd --create-home appuser

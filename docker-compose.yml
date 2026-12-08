@@ -1,7 +1,8 @@
 services:
   # Contenedor 2: base de datos PostgreSQL
   db:
-    image: postgres:16.4-alpine
+    build: ./db # Dockerfile propio: PostgreSQL + esquema (db/init.sql)
+    image: notas-db:${IMAGE_TAG:-latest}
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:?Falta POSTGRES_USER en el archivo .env}
@@ -12,14 +13,15 @@ services:
     networks:
       - notes-net
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 10
 
   # Contenedor 1: API en Flask
   api:
-    build: .
+    build: ./app
+    image: notas-api:${IMAGE_TAG:-latest} # IMAGE_TAG = número de build en CI; "latest" en local
     restart: unless-stopped
     environment:
       DB_HOST: db # nombre del servicio, Docker lo resuelve dentro de la red
