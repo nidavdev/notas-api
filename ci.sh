@@ -6,11 +6,22 @@
 #   sh ci.sh logs    muestra los logs de los contenedores
 #   sh ci.sh clean   apaga los contenedores y borra los volúmenes
 # Requiere las variables POSTGRES_USER, POSTGRES_PASSWORD y POSTGRES_DB (en el entorno o en .env).
+# En Jenkins, POSTGRES_USER y POSTGRES_PASSWORD se toman de la credencial (POSTGRES_CREDS_USR/_PSW).
 # publish además requiere DOCKERHUB_USERNAME y DOCKERHUB_TOKEN (token de acceso, nunca la contraseña).
 set -eu
 
 IMAGE_TAG="${IMAGE_TAG:-latest}"
 export IMAGE_TAG
+
+# En Jenkins la credencial llega como POSTGRES_CREDS_USR / POSTGRES_CREDS_PSW.
+# Solo se usan si POSTGRES_USER / POSTGRES_PASSWORD no vienen definidas
+# (GitHub Actions y CircleCI las definen; en local las lee Compose desde .env).
+if [ -z "${POSTGRES_USER:-}" ] && [ -n "${POSTGRES_CREDS_USR:-}" ]; then
+  export POSTGRES_USER="$POSTGRES_CREDS_USR"
+fi
+if [ -z "${POSTGRES_PASSWORD:-}" ] && [ -n "${POSTGRES_CREDS_PSW:-}" ]; then
+  export POSTGRES_PASSWORD="$POSTGRES_CREDS_PSW"
+fi
 
 case "${1:-}" in
   build)

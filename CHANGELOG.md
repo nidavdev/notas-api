@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.0.1] - 2026-12-08
+
+Corrección a partir de la retroalimentación.
+
+### Corregido
+- Jenkins advertía que el secreto `POSTGRES_CREDS_PSW` se pasaba con interpolación de Groovy. El `Jenkinsfile` ya solo declara la credencial, y `ci.sh` toma `POSTGRES_CREDS_USR` y `POSTGRES_CREDS_PSW` desde el shell.
+
+### Eliminado
+- Insignia de estado de CircleCI en el README.
+
 ## [2.0.0] - 2026-12-07
 
 Entrega 3: integración continua en la nube y publicación de imágenes.
@@ -58,6 +68,7 @@ Entrega 1: aplicación en dos contenedores.
 ### Cambiado
 - Título de la página: "Mis notas" pasa a "Notas".
 
+[2.0.1]: https://github.com/nidavdev/notas-api/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/nidavdev/notas-api/compare/v1.1.0...v2.0.0
 [1.1.0]: https://github.com/nidavdev/notas-api/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/nidavdev/notas-api/releases/tag/v1.0.0

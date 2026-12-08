@@ -23,10 +23,10 @@ pipeline {
         // Las dos imágenes (notas-api y notas-db) se etiquetan con el número de build de Jenkins
         IMAGE_TAG            = "${BUILD_NUMBER}"
 
-        // Credencial guardada en Jenkins (id: postgres-credentials)
-        POSTGRES_CREDS    = credentials('postgres-credentials')
-        POSTGRES_USER     = "${POSTGRES_CREDS_USR}"
-        POSTGRES_PASSWORD = "${POSTGRES_CREDS_PSW}"
+        // Credencial guardada en Jenkins (id: postgres-credentials).
+        // Jenkins crea POSTGRES_CREDS_USR y POSTGRES_CREDS_PSW; ci.sh las lee desde el shell,
+        // sin interpolación de Groovy, para no exponer el secreto.
+        POSTGRES_CREDS       = credentials('postgres-credentials')
     }
 
     stages {
