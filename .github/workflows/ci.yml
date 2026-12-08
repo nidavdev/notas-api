@@ -1,0 +1,37 @@
+name: CI
+
+# Se ejecuta en cada push (a cualquier rama) y en cada pull request
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      COMPOSE_PROJECT_NAME: notas-ci
+      API_PORT: 5100
+      POSTGRES_DB: notes_db
+      POSTGRES_USER: notes_user
+      POSTGRES_PASSWORD: ci_password_temporal # base de datos efímera, solo existe durante el job
+      # Las dos imágenes (notas-api y notas-db) se etiquetan con el número de ejecución
+      IMAGE_TAG: ${{ github.run_number }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build (api y db)
+        run: sh ci.sh build
+
+      - name: Test (contenedores y pruebas de humo)
+        run: sh ci.sh test
+
+      - name: Logs (solo si falla)
+        if: failure()
+        run: sh ci.sh logs
+
+      - name: Limpieza
+        if: always()
+        run: sh ci.sh clean
