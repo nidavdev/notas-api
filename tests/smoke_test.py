@@ -47,7 +47,7 @@ comprobar("GET /health responde 200 y apunta a 'db'",
 # 2. Crear una nota
 estado, nota = llamar("POST", "/notes", {"title": "nota de CI", "content": "prueba de humo"})
 nota = nota if isinstance(nota, dict) else {}
-comprobar("POST /notes crea la nota (201)", estado == 200 and nota.get("title") == "nota de CI")
+comprobar("POST /notes crea la nota (201)", estado == 201 and nota.get("title") == "nota de CI")
 nota_id = nota.get("id")
 
 # 3. La fecha llega en ISO 8601 con zona horaria
