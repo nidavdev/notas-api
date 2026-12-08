@@ -1,6 +1,5 @@
 # API de Notas
 [![CI](https://github.com/nidavdev/notas-api/actions/workflows/ci.yml/badge.svg)](https://github.com/nidavdev/notas-api/actions/workflows/ci.yml)
-[![CircleCI](https://dl.circleci.com/status-badge/img/gh/nidavdev/notas-api/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/gh/nidavdev/notas-api/tree/main)
 
 Aplicación web para guardar notas de texto. Usa dos contenedores de Docker: la API (Flask, Python), que muestra la página y atiende las peticiones, y la base de datos (PostgreSQL), donde se guardan las notas. Cada contenedor tiene su propio Dockerfile: la imagen de la base de datos incluye el esquema (`db/init.sql`).
 
