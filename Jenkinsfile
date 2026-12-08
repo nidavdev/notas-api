@@ -20,6 +20,9 @@ pipeline {
         API_PORT             = '5100'
         POSTGRES_DB          = 'notes_db'
 
+        // Las dos imágenes (notas-api y notas-db) se etiquetan con el número de build de Jenkins
+        IMAGE_TAG            = "${BUILD_NUMBER}"
+
         // Credencial guardada en Jenkins (id: postgres-credentials)
         POSTGRES_CREDS    = credentials('postgres-credentials')
         POSTGRES_USER     = "${POSTGRES_CREDS_USR}"
@@ -36,34 +39,30 @@ pipeline {
 
         stage('Build') {
             steps {
-                // Servicio api: se construye desde el Dockerfile
-                sh 'docker compose build --pull api'
-                // Servicio db: imagen oficial de PostgreSQL (no tiene Dockerfile), se descarga
-                sh 'docker compose pull db'
+                // Construye notas-api (app/Dockerfile) y notas-db (db/Dockerfile) con la etiqueta IMAGE_TAG
+                sh 'sh ci.sh build'
             }
         }
 
         stage('Test') {
             steps {
-                sh 'docker compose up -d --wait --wait-timeout 120'
-                sh 'docker compose ps'
-                // Pruebas de humo ejecutadas dentro del contenedor api (ver tests/smoke_test.py)
-                sh 'docker compose exec -T api python - < tests/smoke_test.py'
+                // Levanta los contenedores y ejecuta tests/smoke_test.py dentro de api
+                sh 'sh ci.sh test'
             }
         }
     }
 
     post {
         success {
-            echo 'Pipeline correcto: imágenes construidas y API <-> base de datos funcionando.'
+            echo "Pipeline correcto: imágenes notas-api:${IMAGE_TAG} y notas-db:${IMAGE_TAG} construidas y API <-> base de datos funcionando."
         }
         failure {
             echo 'El pipeline falló. Logs de los contenedores:'
-            sh 'docker compose logs --no-color || true'
+            sh 'sh ci.sh logs'
         }
         cleanup {
             // Se ejecuta siempre y al final (después de mostrar los logs)
-            sh 'docker compose down -v --remove-orphans || true'
+            sh 'sh ci.sh clean'
             cleanWs()
         }
     }
