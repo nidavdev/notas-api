@@ -60,8 +60,6 @@ Si se cambian las credenciales después de haber levantado la aplicación una ve
 - Si aparece `relation "notes" does not exist`, o las fechas se ven mal, el volumen es de una versión anterior (1.x): ejecutar `docker compose down -v` y volver a levantar. Ver `CHANGELOG.md`, versión 2.0.0.
 - Si el indicador sale en rojo, revisa `docker compose logs db`. Si cambiaste credenciales, aplica `docker compose down -v`.
 
-Comandos útiles: `docker compose ps` muestra el estado, `docker compose logs -f api` sigue los logs de la API y `docker compose up -d --build` levanta todo en segundo plano.
-
 ## Estructura
 
 ```
@@ -101,4 +99,4 @@ El esquema de la base de datos se crea con `db/init.sql`, que PostgreSQL ejecuta
 El flujo `.github/workflows/ci.yml` se ejecuta en cada push (a cualquier rama) y en cada pull request: construye las dos imágenes, levanta los contenedores y ejecuta `tests/smoke_test.py` (mediante `sh ci.sh build` y `sh ci.sh test`). El historial y los logs están en la pestaña **Actions** del repositorio.
 
 ## Segundo CI en la nube (CircleCI) y publicación en Docker Hub
-`.circleci/config.yml` repite el flujo de GitHub Actions en CircleCI (`sh ci.sh build` y `sh ci.sh test`) y se ejecuta en cada push y en cada pull request. Cuando el push es a `main` y todo salió bien, también publica las dos imágenes en Docker Hub (`sh ci.sh publish`): `TU_USUARIO/notas-api` y `TU_USUARIO/notas-db`, cada una con la etiqueta del número de pipeline y con `latest`.
+`.circleci/config.yml` repite el flujo de GitHub Actions en CircleCI (`sh ci.sh build` y `sh ci.sh test`) y se ejecuta en cada push y en cada pull request. Cuando el push es a `main` y todo salió bien, también publica las dos imágenes en Docker Hub, cada una con la etiqueta del número de pipeline y con `latest`.
