@@ -58,7 +58,7 @@ Si se cambian las credenciales después de haber levantado la aplicación una ve
 - Si aparece `port is already allocated`, el puerto 5000 está ocupado. Cambiar `API_PORT=5001` en `.env` y abrir http://localhost:5001.
 - Si la página no carga justo después de `up`, espera unos segundos: la API espera a que la base de datos esté lista.
 - Si aparece `relation "notes" does not exist`, o las fechas se ven mal, el volumen es de una versión anterior (1.x): ejecutar `docker compose down -v` y volver a levantar. Ver `CHANGELOG.md`, versión 2.0.0.
-- Si el indicador sale en rojo, revisa `docker compose logs db`. Si cambiaste credenciales, aplica `docker compose down -v`.
+- Si el indicador sale en rojo, revisar `docker compose logs db`. Si se cambiaron las credenciales, aplicar `docker compose down -v`.
 
 ## Estructura
 
@@ -74,7 +74,7 @@ db/
   init.sql -> tabla notes, se ejecuta al crear la base por primera vez
 .github/workflows/ci.yml -> CI en GitHub Actions (build y pruebas en cada push a cualquier rama y en cada pull request)
 CHANGELOG.md -> historial de versiones (versionado semántico)
-ci.sh -> pasos de CI compartidos (build, test, publish, logs, clean), los usan Jenkins, GitHub Actions y CircleCI
+ci.sh -> pasos de CI compartidos (build, test, publish, logs, clean), los usan Jenkins y GitHub Actions
 Jenkinsfile -> pipeline de Jenkins (Checkout, Build, Test y post)
 tests/
   smoke_test.py -> pruebas de la API, se ejecutan dentro del contenedor api
