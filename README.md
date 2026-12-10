@@ -15,7 +15,7 @@ cp .env.example .env
 
 En PowerShell: `Copy-Item .env.example .env`
 
-Abre `.env` y cambia `POSTGRES_PASSWORD` por una contraseña propia. Después se deben levantar los contenedores:
+Abrir `.env` y cambia `POSTGRES_PASSWORD` por una contraseña propia. Después se deben levantar los contenedores:
 
 ```bash
 docker compose up --build
@@ -97,6 +97,3 @@ El esquema de la base de datos se crea con `db/init.sql`, que PostgreSQL ejecuta
 
 ## Integración continua en la nube (GitHub Actions)
 El flujo `.github/workflows/ci.yml` se ejecuta en cada push (a cualquier rama) y en cada pull request: construye las dos imágenes, levanta los contenedores y ejecuta `tests/smoke_test.py` (mediante `sh ci.sh build` y `sh ci.sh test`). El historial y los logs están en la pestaña **Actions** del repositorio.
-
-## Segundo CI en la nube (CircleCI) y publicación en Docker Hub
-`.circleci/config.yml` repite el flujo de GitHub Actions en CircleCI (`sh ci.sh build` y `sh ci.sh test`) y se ejecuta en cada push y en cada pull request. Cuando el push es a `main` y todo salió bien, también publica las dos imágenes en Docker Hub, cada una con la etiqueta del número de pipeline y con `latest`.
