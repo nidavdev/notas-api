@@ -73,7 +73,6 @@ db/
   Dockerfile -> imagen propia de PostgreSQL con el esquema
   init.sql -> tabla notes, se ejecuta al crear la base por primera vez
 .github/workflows/ci.yml -> CI en GitHub Actions (build y pruebas en cada push a cualquier rama y en cada pull request)
-.circleci/config.yml -> CI en CircleCI (mismo flujo, y publica las imágenes en Docker Hub desde main)
 CHANGELOG.md -> historial de versiones (versionado semántico)
 ci.sh -> pasos de CI compartidos (build, test, publish, logs, clean), los usan Jenkins, GitHub Actions y CircleCI
 Jenkinsfile -> pipeline de Jenkins (Checkout, Build, Test y post)
